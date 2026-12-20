@@ -4,6 +4,9 @@ import './index.css'
 import App from './App.tsx'
 import { openTrackerDB } from './data/db'
 import { createRepository } from './data/repository'
+import { registerServiceWorker } from './lib/registerServiceWorker'
+
+registerServiceWorker()
 
 const root = createRoot(document.getElementById('root')!)
 

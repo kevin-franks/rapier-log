@@ -13,6 +13,7 @@ Personal React app for logging SCA rapier bouts at events. Also Kevin's practice
 
 - React 19 + TypeScript (strict) + Vite. Vitest + React Testing Library (jsdom). oxlint, Prettier.
 - `npm run dev` · `npm run build` · `npm run lint` · `npm run test:run` · `npm run format`
+- `npm run events` regenerates `src/data/events.json` from the vault calendar. `npm run preview` serves the production build; the service worker (offline) only runs there, not in dev.
 - Before calling a task done: `npm run lint`, `npm run test:run` and `npm run build` all pass.
 
 ## Conventions

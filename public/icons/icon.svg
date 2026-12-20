@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- SCA Tracker icon: a rapier on the app's accent blue. Full-bleed square so
+       it also works as a maskable icon (the sword stays inside the safe zone). -->
+  <rect width="512" height="512" fill="#1f5fbf"/>
+  <g transform="translate(-14 -14) rotate(-40 256 256)" fill="#ffffff">
+    <!-- blade -->
+    <path d="M253 100 L259 100 L266 318 L246 318 Z"/>
+    <!-- cup guard -->
+    <path d="M210 318 A46 34 0 0 0 302 318 Z"/>
+    <!-- quillons -->
+    <rect x="190" y="314" width="132" height="14" rx="7"/>
+    <!-- grip -->
+    <rect x="247" y="328" width="18" height="52" rx="5"/>
+    <!-- pommel -->
+    <circle cx="256" cy="394" r="17"/>
+  </g>
+</svg>
