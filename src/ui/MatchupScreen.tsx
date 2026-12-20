@@ -1,12 +1,18 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useRef, useState, type FormEvent } from 'react'
 import type { View } from '../App'
-import type { Matchup, Rank, TallyField } from '../data/types'
-import { TALLY_FIELDS } from '../data/types'
-import { isTally } from '../data/validate'
+import type {
+  Form,
+  Matchup,
+  MatchupKind,
+  Rank,
+  TallyField,
+} from '../data/types'
+import { MATCHUP_KINDS, TALLY_FIELDS } from '../data/types'
+import { isTally, ValidationError, type FieldErrors } from '../data/validate'
 import { totalFights } from '../logic/defaults'
 import { Field } from './Field'
 import { FORM_LABELS, KIND_LABELS, TALLY_LABELS } from './labels'
-import { RankField } from './MatchupForm'
+import { FormSelect, RankField } from './MatchupForm'
 import { useRepo } from './RepoContext'
 import { useLoad } from './useLoad'
 
@@ -28,7 +34,10 @@ export function MatchupScreen({ matchupId, navigate }: Props) {
   // then always shows the result of the latest tap, even when tapping fast.
   const queue = useRef<Promise<unknown>>(Promise.resolve())
   function enqueue(op: () => Promise<Matchup>) {
-    const next = queue.current.then(op).then(setMatchup)
+    const next = queue.current.then(op).then((updated) => {
+      setMatchup(updated)
+      return updated
+    })
     queue.current = next.catch(() => {})
     return next
   }
@@ -48,9 +57,19 @@ export function MatchupScreen({ matchupId, navigate }: Props) {
   const toSession = () => navigate({ name: 'session', sessionId: m.sessionId })
 
   async function changeRank(rank: Rank) {
-    // This match-up is happening now, so its rank is also the opponent's current rank.
     await enqueue(() => repo.updateMatchup(m.id, { opponentRank: rank }))
-    await repo.setOpponentRank(m.opponent, rank)
+    // Only the latest match-up against someone says who they are today; editing
+    // an older one (e.g. from history) must not rewrite their current rank.
+    if (await isLatestAgainstOpponent(m))
+      await repo.setOpponentRank(m.opponent, rank)
+  }
+
+  async function isLatestAgainstOpponent(target: Matchup) {
+    const name = target.opponent.toLowerCase()
+    const latest = (await repo.listAllMatchups())
+      .filter((x) => x.opponent.toLowerCase() === name)
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0]
+    return latest?.id === target.id
   }
 
   async function remove() {
@@ -74,6 +93,16 @@ export function MatchupScreen({ matchupId, navigate }: Props) {
         {FORM_LABELS[m.myForm]} vs {FORM_LABELS[m.opponentForm]} ·{' '}
         {KIND_LABELS[m.kind]} · {totalFights(m)} fights
       </p>
+      <MatchupDetails
+        matchup={m}
+        onSave={async (patch) => {
+          const updated = await enqueue(() => repo.updateMatchup(m.id, patch))
+          // A corrected name should show up in autocomplete next time.
+          if (!(await repo.getOpponent(updated.opponent))) {
+            await repo.setOpponentRank(updated.opponent, updated.opponentRank)
+          }
+        }}
+      />
 
       <div className="tallies">
         {TALLY_FIELDS.map((field) => (
@@ -214,5 +243,109 @@ function NoteField(props: {
         />
       )}
     </Field>
+  )
+}
+
+type DetailsPatch = {
+  opponent: string
+  myForm: Form
+  opponentForm: Form
+  kind: MatchupKind
+}
+
+/** "Edit details": fix the opponent's name, forms or kind after the fact (SPEC 4.3). */
+function MatchupDetails(props: {
+  matchup: Matchup
+  onSave: (patch: DetailsPatch) => Promise<void>
+}) {
+  const { matchup } = props
+  const [editing, setEditing] = useState(false)
+  const [draft, setDraft] = useState<DetailsPatch>(matchup)
+  const [errors, setErrors] = useState<FieldErrors>({})
+
+  if (!editing) {
+    return (
+      <button
+        type="button"
+        className="link"
+        onClick={() => {
+          setDraft(matchup)
+          setErrors({})
+          setEditing(true)
+        }}
+      >
+        Edit details
+      </button>
+    )
+  }
+
+  async function save(e: FormEvent) {
+    e.preventDefault()
+    try {
+      await props.onSave({
+        opponent: draft.opponent,
+        myForm: draft.myForm,
+        opponentForm: draft.opponentForm,
+        kind: draft.kind,
+      })
+      setEditing(false)
+    } catch (err) {
+      if (err instanceof ValidationError) setErrors(err.fields)
+      else throw err
+    }
+  }
+
+  return (
+    <form
+      className="edit-box"
+      onSubmit={save}
+      noValidate
+      aria-label="Edit details"
+    >
+      <Field label="Opponent" error={errors.opponent}>
+        {({ id, describedBy }) => (
+          <input
+            id={id}
+            value={draft.opponent}
+            onChange={(e) => setDraft({ ...draft, opponent: e.target.value })}
+            aria-invalid={!!errors.opponent}
+            aria-describedby={describedBy}
+          />
+        )}
+      </Field>
+      <FormSelect
+        label="My form"
+        value={draft.myForm}
+        onChange={(myForm) => setDraft({ ...draft, myForm })}
+      />
+      <FormSelect
+        label="Their form"
+        value={draft.opponentForm}
+        onChange={(opponentForm) => setDraft({ ...draft, opponentForm })}
+      />
+      <fieldset className="segmented">
+        <legend>Kind</legend>
+        {MATCHUP_KINDS.map((k) => (
+          <label key={k}>
+            <input
+              type="radio"
+              name="edit-kind"
+              value={k}
+              checked={draft.kind === k}
+              onChange={() => setDraft({ ...draft, kind: k })}
+            />
+            {KIND_LABELS[k]}
+          </label>
+        ))}
+      </fieldset>
+      <div className="button-row">
+        <button type="submit" className="primary">
+          Save
+        </button>
+        <button type="button" onClick={() => setEditing(false)}>
+          Cancel
+        </button>
+      </div>
+    </form>
   )
 }

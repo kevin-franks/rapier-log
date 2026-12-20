@@ -60,6 +60,13 @@ export function HomeScreen({ today, navigate }: Props) {
           onCreated={(s) => navigate({ name: 'session', sessionId: s.id })}
         />
       </section>
+      <button
+        type="button"
+        className="wide"
+        onClick={() => navigate({ name: 'history' })}
+      >
+        History
+      </button>
     </>
   )
 }

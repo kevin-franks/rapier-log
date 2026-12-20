@@ -192,7 +192,7 @@ export function RankField(props: {
   )
 }
 
-function FormSelect(props: {
+export function FormSelect(props: {
   label: string
   value: Form
   onChange: (f: Form) => void
