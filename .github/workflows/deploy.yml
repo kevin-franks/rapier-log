@@ -1,0 +1,46 @@
+# Builds, checks and publishes the app to GitHub Pages on every push to main
+# (SPEC task 9). A failing lint, test or build stops the deploy, so a broken
+# version never reaches the phone.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # allow a manual run from the Actions tab
+
+permissions:
+  contents: read
+  pages: write # publish to Pages
+  id-token: write # prove the deploy comes from this repo
+
+# One deploy at a time; a newer push cancels a queued older one.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test:run
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
