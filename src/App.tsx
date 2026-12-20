@@ -8,6 +8,7 @@ import { thisYear, type StatsFilter } from './logic/stats'
 import { EventsContext } from './ui/EventsContext'
 import { EventsScreen } from './ui/EventsScreen'
 import { HistoryScreen } from './ui/HistoryScreen'
+import { SettingsScreen } from './ui/SettingsScreen'
 import { HomeScreen } from './ui/HomeScreen'
 import { MatchupForm, type MatchupPrefill } from './ui/MatchupForm'
 import { MatchupScreen } from './ui/MatchupScreen'
@@ -22,6 +23,7 @@ export type View =
   | { name: 'history' }
   | { name: 'stats' }
   | { name: 'events' }
+  | { name: 'settings' }
   | { name: 'session'; sessionId: string; from?: 'history' }
   | { name: 'new-matchup'; sessionId: string; prefill?: MatchupPrefill }
   | { name: 'matchup'; matchupId: string }
@@ -61,6 +63,9 @@ function App({
               onFilterChange={setHistoryFilter}
               navigate={setView}
             />
+          )}
+          {view.name === 'settings' && (
+            <SettingsScreen today={today()} navigate={setView} />
           )}
           {view.name === 'events' && (
             <EventsScreen today={today()} navigate={setView} />

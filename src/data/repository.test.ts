@@ -290,3 +290,52 @@ describe('persistence (SPEC 4.2)', () => {
     second.close()
   })
 })
+
+describe('backup export and import (4.6)', () => {
+  async function seedOne() {
+    const s = await repo.createSession(practice)
+    const m = await repo.createMatchup(s.id, { ...aldric, wins: 2 })
+    return { s, m }
+  }
+
+  it('exports everything and replaces the data with an export', async () => {
+    const { s, m } = await seedOne()
+    const exported = await repo.exportAll()
+    expect(exported.sessions).toEqual([s])
+    expect(exported.matchups).toEqual([m])
+    expect(exported.opponents.map((o) => o.name)).toEqual(['Lord Aldric'])
+
+    await repo.createSession(event) // made after the export
+    const summary = await repo.importBackup(exported, 'replace')
+    expect(summary).toEqual({ added: 3, updated: 0, unchanged: 0 })
+    expect(await repo.exportAll()).toEqual(exported)
+  })
+
+  it('merges by id: adds new records, newer edits win, older ones are skipped', async () => {
+    const { s, m } = await seedOne()
+    const backup = await repo.exportAll() // m has 2 wins here
+
+    await repo.adjustTally(m.id, 'wins', 1) // now 3 wins, newer than the backup
+    const other = {
+      ...s,
+      id: 'from-phone',
+      name: 'Phone session',
+      createdAt: '2027-02-01T00:00:00.000Z',
+      updatedAt: '2027-02-01T00:00:00.000Z',
+    }
+    const renamed = {
+      ...s,
+      name: 'Renamed later',
+      updatedAt: '2030-01-01T00:00:00.000Z',
+    }
+
+    const summary = await repo.importBackup(
+      { ...backup, sessions: [renamed, other] },
+      'merge',
+    )
+    expect(summary).toEqual({ added: 1, updated: 1, unchanged: 2 })
+    expect((await repo.getSession(s.id))?.name).toBe('Renamed later')
+    expect(await repo.getSession('from-phone')).toBeDefined()
+    expect((await repo.getMatchup(m.id))?.wins).toBe(3) // newer local edit kept
+  })
+})

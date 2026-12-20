@@ -1,3 +1,4 @@
+import type { Backup } from '../logic/backup'
 import type { TrackerDB } from './db'
 import type {
   Matchup,
@@ -269,7 +270,75 @@ export function createRepository(
     return opponent
   }
 
+  // ---- Backup (SPEC 4.6) ----
+
+  /** Everything, for export. */
+  async function exportAll(): Promise<
+    Pick<Backup, 'sessions' | 'matchups' | 'opponents'>
+  > {
+    return {
+      sessions: await db.getAll('sessions'),
+      matchups: await db.getAll('matchups'),
+      opponents: await db.getAll('opponents'),
+    }
+  }
+
+  /**
+   * Loads a backup that parseBackup already checked, in one transaction, so a
+   * failure leaves the data as it was.
+   * - replace: wipe all three stores, then load the file.
+   * - merge: match records by id (opponents by name); a record in the file
+   *   wins only if its updatedAt is newer, so an old backup can't undo newer edits.
+   */
+  async function importBackup(
+    backup: Pick<Backup, 'sessions' | 'matchups' | 'opponents'>,
+    mode: 'replace' | 'merge',
+  ): Promise<ImportSummary> {
+    const tx = db.transaction(
+      ['sessions', 'matchups', 'opponents'],
+      'readwrite',
+    )
+    const summary: ImportSummary = { added: 0, updated: 0, unchanged: 0 }
+
+    if (mode === 'replace') {
+      await Promise.all([
+        tx.objectStore('sessions').clear(),
+        tx.objectStore('matchups').clear(),
+        tx.objectStore('opponents').clear(),
+      ])
+    }
+
+    async function load<S extends 'sessions' | 'matchups' | 'opponents'>(
+      storeName: S,
+      records: readonly TrackerValue<S>[],
+      keyOf: (r: TrackerValue<S>) => string,
+    ) {
+      const store = tx.objectStore(storeName)
+      for (const record of records) {
+        const existing =
+          mode === 'merge' ? await store.get(keyOf(record)) : undefined
+        if (!existing) {
+          summary.added++
+        } else if (record.updatedAt > existing.updatedAt) {
+          summary.updated++
+        } else {
+          summary.unchanged++
+          continue
+        }
+        await store.put(record)
+      }
+    }
+
+    await load('sessions', backup.sessions, (r) => r.id)
+    await load('matchups', backup.matchups, (r) => r.id)
+    await load('opponents', backup.opponents, (r) => r.name)
+    await tx.done
+    return summary
+  }
+
   return {
+    exportAll,
+    importBackup,
     createSession,
     getSession,
     updateSession,
@@ -289,5 +358,14 @@ export function createRepository(
     setOpponentRank,
   }
 }
+
+export interface ImportSummary {
+  added: number
+  updated: number
+  unchanged: number
+}
+
+type TrackerValue<S extends 'sessions' | 'matchups' | 'opponents'> =
+  S extends 'sessions' ? Session : S extends 'matchups' ? Matchup : Opponent
 
 export type Repository = ReturnType<typeof createRepository>
