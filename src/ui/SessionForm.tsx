@@ -2,7 +2,12 @@ import { useState, type FormEvent } from 'react'
 import type { Session, SessionType } from '../data/types'
 import { SESSION_TYPES } from '../data/types'
 import { ValidationError, type FieldErrors } from '../data/validate'
-import { defaultSessionType, pastSessionNames } from '../logic/defaults'
+import {
+  defaultSessionType,
+  eventNameSuggestions,
+  pastSessionNames,
+} from '../logic/defaults'
+import { useEvents } from './EventsContext'
 import { Field } from './Field'
 import { SESSION_TYPE_LABELS } from './labels'
 import { useRepo } from './RepoContext'
@@ -24,7 +29,11 @@ export function SessionForm({ today, sessions, onCreated }: Props) {
   const [notes, setNotes] = useState('')
   const [errors, setErrors] = useState<FieldErrors>({})
 
-  const suggestions = pastSessionNames(sessions, type)
+  const events = useEvents()
+  const suggestions =
+    type === 'event'
+      ? eventNameSuggestions(sessions, events, today)
+      : pastSessionNames(sessions, type)
 
   async function submit(e: FormEvent) {
     e.preventDefault()

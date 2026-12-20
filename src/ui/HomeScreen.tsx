@@ -74,6 +74,13 @@ export function HomeScreen({ today, navigate }: Props) {
       >
         Stats
       </button>
+      <button
+        type="button"
+        className="wide"
+        onClick={() => navigate({ name: 'events' })}
+      >
+        Upcoming events
+      </button>
     </>
   )
 }

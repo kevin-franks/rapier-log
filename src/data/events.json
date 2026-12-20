@@ -1,0 +1,289 @@
+[
+  {
+    "start": "2026-10-13",
+    "end": "2026-10-18",
+    "name": "The Anarchy: Stephen vs Matilda",
+    "location": "Harmony NC (Atlantia)",
+    "royals": "Q K"
+  },
+  {
+    "start": "2026-10-23",
+    "end": "2026-10-25",
+    "name": "Battle on the Bay",
+    "location": "Upper Marlboro MD (Storvik)",
+    "royals": "Q K"
+  },
+  {
+    "start": "2026-10-24",
+    "end": "2026-10-25",
+    "name": "Harvest Market",
+    "location": "Pulpeper VA (Ponte Alto)",
+    "royals": ""
+  },
+  {
+    "start": "2026-10-30",
+    "end": "2026-11-01",
+    "name": "Baronial Investiture",
+    "location": "Nanjemoy MD (Dun Carraig)",
+    "royals": "Q K"
+  },
+  {
+    "start": "2026-11-06",
+    "end": "2026-11-08",
+    "name": "Fall Crown Tournament",
+    "location": "Hayes VA (Tir-y-Don)",
+    "royals": "Q K Pr P"
+  },
+  {
+    "start": "2026-11-13",
+    "end": "2026-11-15",
+    "name": "Highland Havoc",
+    "location": "Ijamsville MD (Highland Foorde)",
+    "royals": ""
+  },
+  {
+    "start": "2026-11-20",
+    "end": "2026-11-22",
+    "name": "Fall Fighting Frenzy & Feast",
+    "location": "Bennteritsville SC (Hidden Mountain)",
+    "royals": ""
+  },
+  {
+    "start": "2026-11-21",
+    "end": "2026-11-21",
+    "name": "Holiday Faire 2026: Blodmonath",
+    "location": "Fredericksburg VA (Stierbach)",
+    "royals": "Q K"
+  },
+  {
+    "start": "2026-11-21",
+    "end": "2026-11-21",
+    "name": "Martinmas",
+    "location": "Satesville NC (Salesberie Glen)",
+    "royals": ""
+  },
+  {
+    "start": "2026-12-05",
+    "end": "2026-12-05",
+    "name": "Unevent 2026 (TBD)",
+    "location": "(Atlantia)",
+    "royals": "Q K"
+  },
+  {
+    "start": "2026-12-11",
+    "end": "2026-12-13",
+    "name": "Yule Toy Tourney",
+    "location": "Pickens SC (Nottinghill Coill)",
+    "royals": "Q K"
+  },
+  {
+    "start": "2026-12-19",
+    "end": "2026-12-19",
+    "name": "YULE REVEL: A VERY MERRY AND DARK ICELANDIC JÓL",
+    "location": "CHEVERLY MD (Storvik)",
+    "royals": ""
+  },
+  {
+    "start": "2027-01-08",
+    "end": "2027-01-09",
+    "name": "Twelfth Night 2027",
+    "location": "New Bern NC (Atlantia)",
+    "royals": "Q K"
+  },
+  {
+    "start": "2027-01-15",
+    "end": "2027-01-17",
+    "name": "Nottinghill Coill Baronial Birthday",
+    "location": "Bennteritsville SC (Nottinghill Coill)",
+    "royals": ""
+  },
+  {
+    "start": "2027-01-23",
+    "end": "2027-01-23",
+    "name": "Highland Hearthglow - Ash, Elm & Iron",
+    "location": "Thurmont MD (Highland Foorde)",
+    "royals": ""
+  },
+  {
+    "start": "2027-01-23",
+    "end": "2027-01-23",
+    "name": "Ice Castles",
+    "location": "Lynchburg VA (Black Diamond)",
+    "royals": ""
+  },
+  {
+    "start": "2027-01-30",
+    "end": "2027-01-30",
+    "name": "Midwinters Revel: The Way of the Pilgrim",
+    "location": "Tracys Landing MD (Lochmere)",
+    "royals": ""
+  },
+  {
+    "start": "2027-02-05",
+    "end": "2027-02-06",
+    "name": "Winter University of Atlantia/Tri-Kingdom University (TKU)",
+    "location": ". VA (Atlantia)",
+    "royals": "Q K Pr P"
+  },
+  {
+    "start": "2027-02-06",
+    "end": "2027-02-06",
+    "name": "Bright Hills Baronial Birthday: Brúðkaup",
+    "location": "Stimerbach MD (Bright Hills)",
+    "royals": ""
+  },
+  {
+    "start": "2027-02-13",
+    "end": "2027-02-13",
+    "name": "Ædult Swim 2027 (TBD)",
+    "location": "(Æthelmearc)",
+    "royals": "Q K"
+  },
+  {
+    "start": "2027-02-19",
+    "end": "2027-02-21",
+    "name": "Tourney of Ymir 52",
+    "location": "Elbefre NC (Windmasters' Hill)",
+    "royals": "Q K"
+  },
+  {
+    "start": "2027-02-27",
+    "end": "2027-02-27",
+    "name": "Minius Baronial Investiture",
+    "location": "Smithfield VA (Minius)",
+    "royals": "Q K"
+  },
+  {
+    "start": "2027-03-06",
+    "end": "2027-03-06",
+    "name": "Kingdo Arts and Sciences",
+    "location": "(Atlantia)",
+    "royals": "Q K"
+  },
+  {
+    "start": "2027-03-13",
+    "end": "2027-03-21",
+    "name": "Guf Wars XXXV",
+    "location": "(Glean Abhann)",
+    "royals": "Q K"
+  },
+  {
+    "start": "2027-03-27",
+    "end": "2027-03-27",
+    "name": "Boudbat at the Gate",
+    "location": "Pulpeper VA (Sudentor)",
+    "royals": "Q K"
+  },
+  {
+    "start": "2027-04-03",
+    "end": "2027-04-03",
+    "name": "Spring Corotation (TBA)",
+    "location": "(Atlantia)",
+    "royals": "Q K"
+  },
+  {
+    "start": "2027-04-10",
+    "end": "2027-04-10",
+    "name": "Festival of Elvegast",
+    "location": "Hilsbound MD (Elvegast)",
+    "royals": ""
+  },
+  {
+    "start": "2027-04-16",
+    "end": "2027-04-18",
+    "name": "Storvik Novice Tournament",
+    "location": "Upper Marlboro MD (Storvik)",
+    "royals": ""
+  },
+  {
+    "start": "2027-04-23",
+    "end": "2027-04-25",
+    "name": "Revenge of the Stitch XII",
+    "location": "Denbo MD (Spiaggia Levantina)",
+    "royals": ""
+  },
+  {
+    "start": "2027-04-23",
+    "end": "2027-04-25",
+    "name": "Collegium on the Boarder",
+    "location": "Treport SC (Ritterwald)",
+    "royals": ""
+  },
+  {
+    "start": "2027-05-01",
+    "end": "2027-05-01",
+    "name": "Spring Crown Tournament (TBD)",
+    "location": "(Atlantia)",
+    "royals": ""
+  },
+  {
+    "start": "2027-05-14",
+    "end": "2027-05-16",
+    "name": "Atlantian Spring Training Camp (Spring Camp III)",
+    "location": "Apex NC (Windmasters' Hill)",
+    "royals": ""
+  },
+  {
+    "start": "2027-06-12",
+    "end": "2027-06-13",
+    "name": "Summer University of Atlantia 2027",
+    "location": "(Atlantia)",
+    "royals": ""
+  },
+  {
+    "start": "2027-06-17",
+    "end": "2027-06-20",
+    "name": "Learning Equestrian, Agriculture, and Forestry Symposium (LEAFS)",
+    "location": "Upper Marlboro MD (Highland Foorde)",
+    "royals": ""
+  },
+  {
+    "start": "2027-06-25",
+    "end": "2027-06-27",
+    "name": "Victory on the Vine",
+    "location": "Pulpeper VA (Ponte Alto)",
+    "royals": ""
+  },
+  {
+    "start": "2027-09-03",
+    "end": "2027-09-05",
+    "name": "Autumn Training Camp",
+    "location": "Oxford DC (Windmasters' Hill)",
+    "royals": ""
+  },
+  {
+    "start": "2027-09-18",
+    "end": "2027-09-19",
+    "name": "Fall University of Atlantia 2027 (TBA)",
+    "location": "(Atlantia)",
+    "royals": ""
+  },
+  {
+    "start": "2027-10-02",
+    "end": "2027-10-02",
+    "name": "Fall Corotation (TBA)",
+    "location": "(Atlantia)",
+    "royals": ""
+  },
+  {
+    "start": "2027-10-12",
+    "end": "2027-10-17",
+    "name": "War of the Wings (TBA)",
+    "location": "(Atlantia)",
+    "royals": ""
+  },
+  {
+    "start": "2027-10-30",
+    "end": "2027-10-30",
+    "name": "Not Quite Quarterly Bragging Rights Tournament and Public Demo",
+    "location": "Aiken SC (Ritterwald)",
+    "royals": ""
+  },
+  {
+    "start": "2027-11-06",
+    "end": "2027-11-06",
+    "name": "Fall Crown Tournament (TBA)",
+    "location": "(Atlantia)",
+    "royals": ""
+  }
+]

@@ -11,7 +11,8 @@
     "test": "vitest",
     "test:run": "vitest run",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "events": "node scripts/events.ts"
   },
   "dependencies": {
     "idb": "^8.0.4",

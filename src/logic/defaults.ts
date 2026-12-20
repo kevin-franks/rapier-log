@@ -1,3 +1,4 @@
+import type { SCAEvent } from './calendar'
 import type {
   Form,
   Matchup,
@@ -64,3 +65,34 @@ export function defaultRank(
 
 export const totalFights = (m: Pick<Matchup, 'wins' | 'losses' | 'doubles'>) =>
   m.wins + m.losses + m.doubles
+
+/**
+ * Event-name suggestions (SPEC 4.5): events happening today first, then names
+ * I've used before, then calendar events from the last 2 weeks onward
+ * (so a session can be logged a few days late). No duplicates.
+ */
+export function eventNameSuggestions(
+  sessions: readonly Session[],
+  events: readonly SCAEvent[],
+  today: string,
+): string[] {
+  const twoWeeksAgo = shiftDays(today, -14)
+  const happening = events.filter((e) => e.start <= today && today <= e.end)
+  const recentAndUpcoming = events
+    .filter((e) => e.end >= twoWeeksAgo)
+    .sort((a, b) => a.start.localeCompare(b.start))
+  return [
+    ...new Set([
+      ...happening.map((e) => e.name),
+      ...pastSessionNames(sessions, 'event'),
+      ...recentAndUpcoming.map((e) => e.name),
+    ]),
+  ]
+}
+
+/** YYYY-MM-DD plus `days` (negative for earlier). */
+function shiftDays(iso: string, days: number): string {
+  const [y, m, d] = iso.split('-').map(Number)
+  const date = new Date(Date.UTC(y, m - 1, d + days))
+  return date.toISOString().slice(0, 10)
+}
