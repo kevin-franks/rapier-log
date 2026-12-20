@@ -1,6 +1,6 @@
 # SCA Tracker
 
-Log SCA rapier bouts at events and see patterns over time. Built spec-first: see [SPEC.md](SPEC.md).
+Log SCA rapier bouts at events and see patterns over time. Built spec-first with Claude Code.
 
 ```bash
 npm install
