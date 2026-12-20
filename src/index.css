@@ -5,6 +5,13 @@
     sans-serif;
   line-height: 1.5;
   color-scheme: light dark;
+  --accent: #1f5fbf;
+  --accent-text: #fff;
+  --win: #1d7f45;
+  --loss: #b3261e;
+  --double: #8a6d00;
+  --border: color-mix(in srgb, currentColor 25%, transparent);
+  --muted: color-mix(in srgb, currentColor 65%, transparent);
 }
 
 body {
@@ -12,7 +19,214 @@ body {
 }
 
 .app {
-  max-width: 40rem;
+  max-width: 32rem;
   margin: 0 auto;
-  padding: 1rem;
+  padding: 1rem 1rem 3rem;
+}
+
+h1 {
+  font-size: 1.6rem;
+  margin: 0.25rem 0;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.meta,
+.sub,
+.hint {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.sub {
+  display: block;
+}
+
+/* Inputs and buttons: big enough for thumbs (min 44px). */
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  min-height: 2.75rem;
+  box-sizing: border-box;
+}
+
+input:not([type='radio']),
+select,
+textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: inherit;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+button.wide {
+  width: 100%;
+  margin: 0.5rem 0;
+}
+
+button.link {
+  border: none;
+  padding: 0.25rem 0;
+  color: var(--accent);
+}
+
+button.danger {
+  margin-top: 2rem;
+  color: var(--loss);
+  border-color: var(--loss);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.field {
+  margin: 0.75rem 0;
+}
+
+.field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.error {
+  color: var(--loss);
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+}
+
+/* Radio groups shown as side-by-side buttons. */
+.segmented {
+  display: flex;
+  gap: 0.5rem;
+  border: none;
+  padding: 0;
+  margin: 0.75rem 0;
+}
+
+.segmented legend {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  padding: 0;
+}
+
+.segmented label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.segmented label:has(input:checked) {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  font-weight: 600;
+}
+
+.plain-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+button.row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  margin: 0.25rem 0;
+}
+
+.score {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.flag {
+  font-size: 0.8rem;
+  color: var(--double);
+  border: 1px solid currentColor;
+  border-radius: 1rem;
+  padding: 0 0.5rem;
+}
+
+/* Tally buttons: the main control at practice, so they're large. */
+.tallies {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.tally {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  align-items: stretch;
+}
+
+.tally-add {
+  min-height: 6rem;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fff;
+  border: none;
+}
+
+.tally-wins .tally-add {
+  background: var(--win);
+}
+
+.tally-losses .tally-add {
+  background: var(--loss);
+}
+
+.tally-doubles .tally-add {
+  background: var(--double);
+}
+
+input.tally-count {
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  margin: 0.5rem 0 1rem;
 }
