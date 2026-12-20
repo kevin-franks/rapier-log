@@ -291,3 +291,196 @@ button.expand {
   gap: 0.5rem;
   margin: 0.5rem 0;
 }
+
+/* Stats */
+.stats-filters button[aria-pressed='true'] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  font-weight: 600;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.tile {
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  text-align: center;
+}
+
+.tile-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.tile-label {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 0 0.4rem;
+  vertical-align: middle;
+}
+
+.stat-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-table th,
+.stat-table td {
+  padding: 0.4rem 0.25rem;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+
+.stat-table th[scope='row'],
+.stat-table thead th:first-child {
+  text-align: left;
+  font-weight: 500;
+}
+
+.stat-table thead th {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+/* Month chart: series colors from the validated default palette (slots 1, 2). */
+.viz-root {
+  --series-1: #257de0; /* other fights */
+  --series-2: #f47230; /* vs White Scarves */
+}
+
+@media (prefers-color-scheme: dark) {
+  .viz-root {
+    --series-1: #338ced;
+    --series-2: #e76624;
+  }
+}
+
+.legend {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  padding: 0;
+  margin: 0.25rem 0 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.swatch {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 2px;
+  vertical-align: -0.1rem;
+}
+
+.swatch-ws {
+  background: var(--series-2);
+}
+
+.swatch-other {
+  background: var(--series-1);
+}
+
+.month-chart {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.month-row {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2rem;
+  border-radius: 0.25rem;
+}
+
+.month-row:hover,
+.month-row:focus-visible {
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+.month-label {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.month-track {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+/* Bar: 16px thick, square at the baseline, 4px rounded data-end, 2px surface gap between segments. */
+.month-bar {
+  display: flex;
+  gap: 2px;
+  height: 16px;
+  max-width: calc(100% - 2.5rem);
+}
+
+.seg {
+  flex-basis: 0;
+  min-width: 2px;
+}
+
+.seg:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+.seg-ws {
+  background: var(--series-2);
+}
+
+.seg-other {
+  background: var(--series-1);
+}
+
+.month-total {
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fixed number columns so every stats table lines up and long names wrap instead. */
+.stat-table {
+  table-layout: fixed;
+}
+
+.stat-table th:nth-child(2),
+.stat-table td:nth-child(2),
+.stat-table th:nth-child(4),
+.stat-table td:nth-child(4) {
+  width: 3.5rem;
+}
+
+.stat-table th:nth-child(3),
+.stat-table td:nth-child(3) {
+  width: 4.75rem;
+}
